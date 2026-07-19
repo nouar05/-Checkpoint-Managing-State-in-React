@@ -1,86 +1,56 @@
-import React, { Component } from 'react';
-import './App.css';
+import { useState } from 'react';
+import MovieList from './components/MovieList';
+import Filter from './components/Filter';
+import AddMovieModal from './components/AddMovieModal';
 
-class App extends Component {
-  constructor(props) {
-    super(props);
-    
-    // State with Person object + shows boolean + mount timer
-    this.state = {
-      Person: {
-        fullName: "Sarah Chen",
-        bio: "Senior Frontend Engineer passionate about React, design systems, and building accessible user interfaces. Loves hiking and coffee.",
-        imgSrc: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400&h=400&fit=crop&crop=face",
-        profession: "Senior Frontend Engineer"
-      },
-      shows: false,
-      mountTime: 0
-    };
-    
-    // Bind the toggle method
-    this.toggleShow = this.toggleShow.bind(this);
-  }
+const App = () => {
+  const [movies, setMovies] = useState([
+    {
+      title: "Inception",
+      description: "A thief who steals corporate secrets...",
+      posterURL: "https://...",
+      rating: 8.8
+    },
+    // ...more movies
+  ]);
 
-  // Lifecycle: start interval when component mounts
-  componentDidMount() {
-    this.intervalId = setInterval(() => {
-      this.setState(prevState => ({
-        mountTime: prevState.mountTime + 1
-      }));
-    }, 1000);
-  }
+  const [titleFilter, setTitleFilter] = useState('');
+  const [rateFilter, setRateFilter] = useState(0);
+  const [isModalOpen, setIsModalOpen] = useState(false);
 
-  // Lifecycle: cleanup interval before unmounting
-  componentWillUnmount() {
-    if (this.intervalId) {
-      clearInterval(this.intervalId);
-    }
-  }
+  // Filter logic
+  const filteredMovies = movies.filter(movie => {
+    const matchesTitle = movie.title.toLowerCase().includes(titleFilter.toLowerCase());
+    const matchesRate = movie.rating >= rateFilter;
+    return matchesTitle && matchesRate;
+  });
 
-  // Toggle shows state
-  toggleShow() {
-    this.setState(prevState => ({
-      shows: !prevState.shows
-    }));
-  }
+  const addMovie = (movie) => setMovies([...movies, movie]);
 
-  // Format seconds into HH:MM:SS
-  formatTime(seconds) {
-    const hrs = Math.floor(seconds / 3600);
-    const mins = Math.floor((seconds % 3600) / 60);
-    const secs = seconds % 60;
-    return `${hrs.toString().padStart(2, '0')}:${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
-  }
-
-  render() {
-    const { Person, shows, mountTime } = this.state;
-
-    return (
-      <div className="app-container">
-        <div className="card">
-          {/* Timer display */}
-          <div className="timer-badge">
-            <span>⏱️ Mounted for: {this.formatTime(mountTime)}</span>
-          </div>
-
-          {/* Toggle button */}
-          <button className={`toggle-btn ${shows ? 'active' : ''}`} onClick={this.toggleShow}>
-            {shows ? 'Hide Profile' : 'Show Profile'}
-          </button>
-
-          {/* Profile card (conditional render) */}
-          {shows && (
-            <div className="profile-card">
-              <img src={Person.imgSrc} alt={Person.fullName} className="profile-img" />
-              <h2>{Person.fullName}</h2>
-              <p className="profession">{Person.profession}</p>
-              <p className="bio">{Person.bio}</p>
-            </div>
-          )}
-        </div>
-      </div>
-    );
-  }
-}
+  return (
+    <div className="app">
+      <header>
+        <h1>🎬 CineVault</h1>
+      </header>
+      
+      <button onClick={() => setIsModalOpen(true)}>+ Add Movie</button>
+      
+      <Filter 
+        titleFilter={titleFilter} 
+        setTitleFilter={setTitleFilter}
+        rateFilter={rateFilter}
+        setRateFilter={setRateFilter}
+      />
+      
+      <MovieList movies={filteredMovies} />
+      
+      <AddMovieModal 
+        isOpen={isModalOpen} 
+        onClose={() => setIsModalOpen(false)} 
+        onAdd={addMovie} 
+      />
+    </div>
+  );
+};
 
 export default App;
