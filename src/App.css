@@ -1,89 +1,114 @@
-@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap");
-
 * {
-  font-family: "Poppins", sans-serif;
-}
-
-.app-background {
-  min-height: 100vh;
-  width: 100%;
-  background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
-  padding: 3rem 1rem;
+  margin: 0;
+  padding: 0;
   box-sizing: border-box;
 }
 
 .app-container {
-  min-height: 80vh;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  font-family: 'Segoe UI', system-ui, sans-serif;
 }
 
-.product-card {
+.card {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 24px;
+  padding: 40px;
+  max-width: 420px;
   width: 100%;
-  max-width: 360px;
-  border: none;
-  border-radius: 22px;
-  overflow: hidden;
-  background: #ffffff;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
 }
 
-.product-card:hover {
-  transform: translateY(-8px) scale(1.02);
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25) !important;
-}
-
-.product-image-wrapper {
-  overflow: hidden;
-  height: 220px;
-}
-
-.product-image {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.4s ease;
-}
-
-.product-card:hover .product-image {
-  transform: scale(1.08);
-}
-
-.product-name {
-  font-weight: 700;
-  font-size: 1.4rem;
-  color: #2b1a52;
-  margin-bottom: 0.25rem;
-}
-
-.product-price {
+.timer-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 24px;
+  padding: 12px 20px;
+  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+  border-radius: 50px;
+  color: white;
+  font-size: 14px;
   font-weight: 600;
-  font-size: 1.2rem;
-  color: #ff6b35;
-  margin-bottom: 0.6rem;
 }
 
-.product-description {
-  color: #555;
-  font-size: 0.95rem;
-  line-height: 1.5;
-}
-
-.greeting-box {
-  margin-top: 2.5rem;
-  text-align: center;
-  color: #ffffff;
-}
-
-.greeting-text {
+.toggle-btn {
+  width: 100%;
+  padding: 14px 24px;
+  border-radius: 12px;
+  border: none;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  font-size: 16px;
   font-weight: 700;
-  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
-  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 10px 20px -5px rgba(102, 126, 234, 0.4);
 }
 
-.greeting-image {
-  margin-top: 0.75rem;
-  width: 90px;
-  height: 90px;
+.toggle-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 15px 30px -5px rgba(102, 126, 234, 0.5);
+}
+
+.toggle-btn.active {
+  background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
+  box-shadow: 0 10px 20px -5px rgba(238, 90, 36, 0.4);
+}
+
+.profile-card {
+  margin-top: 24px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 20px;
+  padding: 30px;
+  text-align: center;
+  color: white;
+  animation: slideDown 0.4s ease-out;
+}
+
+.profile-img {
+  width: 120px;
+  height: 120px;
   border-radius: 50%;
-  border: 3px solid #fff;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  object-fit: cover;
+  border: 4px solid rgba(255,255,255,0.3);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+  margin-bottom: 16px;
+}
+
+.profile-card h2 {
+  margin: 0 0 4px 0;
+  font-size: 24px;
+}
+
+.profession {
+  margin: 0 0 16px 0;
+  font-size: 14px;
+  opacity: 0.9;
+  font-weight: 500;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.bio {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  opacity: 0.85;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
