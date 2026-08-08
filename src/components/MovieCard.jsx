@@ -1,29 +1,46 @@
-import React, { useState } from 'react';
+import React from 'react';
+import { useNavigate } from 'react-router-dom';
+import './MovieCard.css';
 
-const MovieCard = ({ movie }) => {
-  const [hovered, setHovered] = useState(false);
+function MovieCard({ movie }) {
+  const { id, title, description, posterURL, rating } = movie;
+  const navigate = useNavigate();
+
+  const goToDetail = () => navigate(`/movie/${id}`);
+
+  const handleKeyDown = (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      goToDetail();
+    }
+  };
 
   return (
-    <div 
-      className={`movie-card ${hovered ? 'hovered' : ''}`}
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
+    <div
+      className="movie-card"
+      onClick={goToDetail}
+      onKeyDown={handleKeyDown}
+      role="button"
+      tabIndex={0}
     >
-      <div className="poster-wrapper">
-        <img src={movie.posterURL} alt={movie.title} />
-        <div className="rating-badge">★ {movie.rating}</div>
+      <div className="movie-poster-wrapper">
+        <img
+          className="movie-poster"
+          src={posterURL || 'https://via.placeholder.com/300x445?text=No+Poster'}
+          alt={`${title} poster`}
+          onError={(e) => {
+            e.target.onerror = null;
+            e.target.src = 'https://via.placeholder.com/300x445?text=No+Poster';
+          }}
+        />
+        <span className="movie-rating-badge">⭐ {rating}</span>
       </div>
       <div className="movie-info">
-        <h3>{movie.title}</h3>
-        <div className="stars">
-          {'★'.repeat(Math.round(movie.rating / 2))}
-          {'☆'.repeat(5 - Math.round(movie.rating / 2))}
-          <span>{movie.rating}/10</span>
-        </div>
-        <p>{movie.description}</p>
+        <h3 className="movie-title">{title}</h3>
+        <p className="movie-description">{description}</p>
       </div>
     </div>
   );
-};
+}
 
 export default MovieCard;

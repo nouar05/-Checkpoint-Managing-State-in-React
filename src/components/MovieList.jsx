@@ -1,22 +1,19 @@
-import MovieCard from './MovieCard';
+import React from 'react';
+import MovieCard from './MovieCard.jsx';
+import './MovieList.css';
 
-const MovieList = ({ movies }) => {
+function MovieList({ movies }) {
   if (movies.length === 0) {
-    return (
-      <div className="empty-state">
-        <h3>No movies found</h3>
-        <p>Try adjusting your filters or add a new movie!</p>
-      </div>
-    );
+    return <p className="no-movies">No movies match your search.</p>;
   }
 
   return (
-    <div className="movie-grid">
-      {movies.map((movie, index) => (
-        <MovieCard key={index} movie={movie} />
+    <div className="movie-list">
+      {movies.map((movie) => (
+        <MovieCard key={movie.id} movie={movie} />
       ))}
     </div>
   );
-};
+}
 
 export default MovieList;

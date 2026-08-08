@@ -1,0 +1,46 @@
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  background: #1f2128;
+  padding: 18px 20px;
+  border-radius: 12px;
+  margin-bottom: 24px;
+}
+
+.filter-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+  min-width: 220px;
+}
+
+.filter-field label {
+  font-size: 0.85rem;
+  color: #b7b9c2;
+}
+
+.rating-value {
+  color: #ffd54f;
+  font-weight: 600;
+}
+
+.filter-field input[type='text'] {
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #3a3d47;
+  background: #14151a;
+  color: #f1f1f1;
+  font-size: 0.95rem;
+  outline: none;
+}
+
+.filter-field input[type='text']:focus {
+  border-color: #6a5cff;
+}
+
+.filter-field input[type='range'] {
+  accent-color: #6a5cff;
+  margin-top: 6px;
+}

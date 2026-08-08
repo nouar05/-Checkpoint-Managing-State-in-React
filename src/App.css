@@ -3,12 +3,10 @@
 }
 
 .App-header {
-  background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+  background: linear-gradient(135deg, #6a5cff 0%, #ff5c8a 100%);
   color: white;
-  padding: 40px 20px;
+  padding: 44px 20px;
   text-align: center;
-  border-bottom-left-radius: 30% 20px;
-  border-bottom-right-radius: 30% 20px;
 }
 
 .App-header h1 {
@@ -19,4 +17,10 @@
 .App-header p {
   margin: 0;
   opacity: 0.9;
+}
+
+.App-main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 30px 20px 60px;
 }
